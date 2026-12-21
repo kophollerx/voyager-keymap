@@ -757,3 +757,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   }
   return true;
 }
+
+// Auto-switch: Mac -> layer 6 (Mac main), Windows -> layer 0
+bool process_detected_host_os_user(os_variant_t os) { if (os == OS_MACOS || os == OS_IOS) { layer_move(6); } else if (os == OS_WINDOWS) { layer_move(0); } return true; }
