@@ -24,21 +24,20 @@ enum tap_dance_codes {
   DANCE_7,
   DANCE_8,
   DANCE_9,
-  DANCE_10,
 };
 
-#define DUAL_FUNC_0 LT(8, KC_F21)
-#define DUAL_FUNC_1 LT(10, KC_F5)
-#define DUAL_FUNC_2 LT(6, KC_R)
-#define DUAL_FUNC_3 LT(6, KC_L)
-#define DUAL_FUNC_4 LT(8, KC_F17)
-#define DUAL_FUNC_5 LT(3, KC_F22)
-#define DUAL_FUNC_6 LT(4, KC_B)
-#define DUAL_FUNC_7 LT(2, KC_6)
+#define DUAL_FUNC_0 LT(12, KC_S)
+#define DUAL_FUNC_1 LT(9, KC_D)
+#define DUAL_FUNC_2 LT(7, KC_F12)
+#define DUAL_FUNC_3 LT(1, KC_F9)
+#define DUAL_FUNC_4 LT(14, KC_F1)
+#define DUAL_FUNC_5 LT(7, KC_W)
+#define DUAL_FUNC_6 LT(15, KC_2)
+#define DUAL_FUNC_7 LT(4, KC_F5)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [0] = LAYOUT_voyager(
-    KC_ESCAPE,      KC_1,           KC_2,           KC_3,           KC_4,           KC_5,                                           KC_6,           KC_7,           KC_8,           KC_9,           KC_0,           KC_TRANSPARENT, 
+    KC_ESCAPE,      KC_1,           KC_2,           KC_3,           KC_4,           KC_5,                                           KC_6,           KC_7,           KC_8,           KC_9,           KC_0,           KC_F18,         
     KC_CAPS,        KC_Q,           LT(5, KC_W),    KC_E,           LT(10, KC_R),   KC_T,                                           KC_Y,           KC_U,           KC_I,           KC_O,           KC_P,           KC_LBRC,        
     MT(MOD_LALT | MOD_LGUI | MOD_LCTL, KC_TAB),ALL_T(KC_A),    MT(MOD_LGUI, KC_S),MT(MOD_LALT, KC_D),MT(MOD_LCTL, KC_F),LT(3, KC_G),                                    LT(4, KC_H),    MT(MOD_RCTL, KC_J),MT(MOD_LALT, KC_K),MT(MOD_LGUI, KC_L),ALL_T(KC_SCLN), MT(MOD_LALT | MOD_LGUI | MOD_LCTL, KC_QUOTE),
     TD(DANCE_0),    KC_Z,           TD(DANCE_1),    TD(DANCE_2),    TD(DANCE_3),    KC_B,                                           LT(3, KC_N),    KC_M,           KC_COMMA,       KC_DOT,         MT(MOD_RALT, KC_SLASH),TD(DANCE_4),    
@@ -80,7 +79,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                     KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT
   ),
   [6] = LAYOUT_voyager(
-    KC_ESCAPE,      KC_1,           KC_2,           KC_3,           KC_4,           KC_5,                                           KC_6,           KC_7,           KC_8,           KC_9,           KC_0,           TD(DANCE_10),   
+    KC_ESCAPE,      KC_1,           KC_2,           KC_3,           KC_4,           KC_5,                                           KC_6,           KC_7,           KC_8,           KC_9,           KC_0,           KC_F18,         
     KC_CAPS,        KC_Q,           LT(11, KC_W),   KC_E,           LT(10, KC_R),   DUAL_FUNC_7,                                    KC_Y,           MT(MOD_RGUI, KC_U),MT(MOD_RALT, KC_I),MT(MOD_RCTL, KC_O),KC_P,           KC_LBRC,        
     KC_TAB,         MT(MOD_LALT | MOD_LGUI | MOD_LCTL, KC_A),MT(MOD_LCTL, KC_S),MT(MOD_LALT, KC_D),MT(MOD_LGUI, KC_F),LT(9, KC_G),                                    KC_H,           MT(MOD_RGUI, KC_J),MT(MOD_RALT, KC_K),MT(MOD_RCTL, KC_L),KC_SCLN,        MT(MOD_RCTL, KC_QUOTE),
     KC_LEFT_CTRL,   TD(DANCE_6),    TD(DANCE_7),    TD(DANCE_8),    TD(DANCE_9),    KC_B,                                           LT(9, KC_N),    KC_M,           KC_COMMA,       KC_DOT,         KC_SLASH,       MT(MOD_RCTL, KC_MINUS),
@@ -265,7 +264,7 @@ enum {
     MORE_TAPS            
 };
 
-static tap dance_state[11];
+static tap dance_state[10];
 
 uint8_t dance_step(tap_dance_state_t *state);
 
@@ -577,22 +576,6 @@ void dance_9_reset(tap_dance_state_t *state, void *user_data) {
     }
     dance_state[9].step = 0;
 }
-void dance_10_finished(tap_dance_state_t *state, void *user_data);
-void dance_10_reset(tap_dance_state_t *state, void *user_data);
-
-void dance_10_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[10].step = dance_step(state);
-    switch (dance_state[10].step) {
-        case DOUBLE_TAP: layer_move(0); break;
-    }
-}
-
-void dance_10_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[10].step) {
-    }
-    dance_state[10].step = 0;
-}
 
 tap_dance_action_t tap_dance_actions[] = {
         [DANCE_0] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, dance_0_finished, dance_0_reset),
@@ -605,7 +588,6 @@ tap_dance_action_t tap_dance_actions[] = {
         [DANCE_7] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_7, dance_7_finished, dance_7_reset),
         [DANCE_8] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_8, dance_8_finished, dance_8_reset),
         [DANCE_9] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_9, dance_9_finished, dance_9_reset),
-        [DANCE_10] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, dance_10_finished, dance_10_reset),
 };
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
