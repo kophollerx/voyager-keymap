@@ -11,3 +11,5 @@
 #define TAPPING_TERM_PER_KEY
 #define RGB_MATRIX_STARTUP_SPD 60
 
+// Custom (not from Oryx): longer window for the thumb dictation combo
+#define COMBO_TERM 120
