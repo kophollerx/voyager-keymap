@@ -27,14 +27,15 @@ enum tap_dance_codes {
   DANCE_10,
 };
 
-#define DUAL_FUNC_0 LT(9, KC_Q)
-#define DUAL_FUNC_1 LT(3, KC_5)
-#define DUAL_FUNC_2 LT(5, KC_O)
-#define DUAL_FUNC_3 LT(6, KC_F16)
-#define DUAL_FUNC_4 LT(2, KC_F16)
-#define DUAL_FUNC_5 LT(9, KC_Y)
-#define DUAL_FUNC_6 LT(14, KC_0)
-#define DUAL_FUNC_7 LT(6, KC_D)
+#define DUAL_FUNC_0 LT(11, KC_1)
+#define DUAL_FUNC_1 LT(15, KC_X)
+#define DUAL_FUNC_2 LT(6, KC_M)
+#define DUAL_FUNC_3 LT(15, KC_F16)
+#define DUAL_FUNC_4 LT(2, KC_Q)
+#define DUAL_FUNC_5 LT(12, KC_H)
+#define DUAL_FUNC_6 LT(7, KC_Q)
+#define DUAL_FUNC_7 LT(14, KC_F18)
+#define DUAL_FUNC_8 LT(7, KC_F20)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [0] = LAYOUT_voyager(
@@ -84,7 +85,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_CAPS,        KC_Q,           LT(11, KC_W),   KC_E,           LT(10, KC_R),   DUAL_FUNC_7,                                    KC_Y,           MT(MOD_RGUI, KC_U),MT(MOD_RALT, KC_I),MT(MOD_RCTL, KC_O),KC_P,           KC_LBRC,        
     KC_TAB,         MT(MOD_LALT | MOD_LGUI | MOD_LCTL, KC_A),MT(MOD_LCTL, KC_S),MT(MOD_LALT, KC_D),MT(MOD_LGUI, KC_F),LT(9, KC_G),                                    KC_H,           TD(DANCE_10),   MT(MOD_RALT, KC_K),MT(MOD_RCTL, KC_L),KC_SCLN,        MT(MOD_RCTL, KC_QUOTE),
     KC_LEFT_CTRL,   TD(DANCE_6),    TD(DANCE_7),    TD(DANCE_8),    TD(DANCE_9),    KC_B,                                           LT(9, KC_N),    KC_M,           KC_COMMA,       KC_DOT,         KC_SLASH,       MT(MOD_RCTL, KC_MINUS),
-                                                    LT(7, KC_BSPC), MT(MOD_LSFT, KC_ENTER),                                MT(MOD_RSFT, KC_ESCAPE),LT(8, KC_SPACE)
+                                                    LT(7, KC_BSPC), MT(MOD_LSFT, KC_ENTER),                                DUAL_FUNC_8,    LT(8, KC_SPACE)
   ),
   [7] = LAYOUT_voyager(
     KC_BRIGHTNESS_UP,KC_MAC_UNDO,    LSFT(KC_MAC_UNDO),KC_MAC_CUT,     KC_MAC_COPY,    KC_MAC_PASTE,                                   KC_MEDIA_PREV_TRACK,KC_MEDIA_PLAY_PAUSE,KC_MEDIA_NEXT_TRACK,KC_AUDIO_MUTE,  KC_AUDIO_VOL_DOWN,KC_TRANSPARENT, 
@@ -103,7 +104,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [9] = LAYOUT_voyager(
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, LCTL(LSFT(KC_TAB)),KC_PAGE_UP,     LCTL(KC_TAB),   KC_TRANSPARENT, KC_TRANSPARENT, 
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, LALT(LGUI(LCTL(KC_2))),LALT(LGUI(LCTL(KC_3))),KC_TRANSPARENT,                                 KC_TRANSPARENT, LGUI(KC_LEFT),  KC_UP,          LGUI(KC_RIGHT), KC_TRANSPARENT, KC_TRANSPARENT, 
-    KC_TRANSPARENT, KC_TRANSPARENT, LALT(LGUI(KC_E)),LALT(LGUI(KC_R)),KC_TRANSPARENT, KC_TRANSPARENT,                                 LALT(KC_LEFT),  KC_LEFT,        KC_DOWN,        KC_RIGHT,       LALT(KC_RIGHT), KC_TRANSPARENT, 
+    KC_TRANSPARENT, KC_TRANSPARENT, LALT(LGUI(KC_E)),LALT(LGUI(KC_R)),KC_LEFT_ALT,    KC_TRANSPARENT,                                 LALT(KC_LEFT),  KC_LEFT,        KC_DOWN,        KC_RIGHT,       LALT(KC_RIGHT), KC_TRANSPARENT, 
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_PGDN,        KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, 
                                                     KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT
   ),
@@ -124,7 +125,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 
-const uint16_t PROGMEM combo0[] = { MT(MOD_LSFT, KC_ENTER), MT(MOD_RSFT, KC_ESCAPE), COMBO_END};
+const uint16_t PROGMEM combo0[] = { MT(MOD_LSFT, KC_ENTER), DUAL_FUNC_8, COMBO_END};
 
 combo_t key_combos[COMBO_COUNT] = {
     COMBO(combo0, KC_F18),
@@ -137,6 +138,8 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
         case LT(3, KC_G):
             return TAPPING_TERM -50;
         case MT(MOD_RSFT, KC_ESCAPE):
+            return TAPPING_TERM -100;
+        case DUAL_FUNC_8:
             return TAPPING_TERM -100;
         default:
             return TAPPING_TERM;
@@ -765,6 +768,21 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
           register_code16(LGUI(KC_T));
         } else {
           unregister_code16(LGUI(KC_T));
+        }  
+      }  
+      return false;
+    case DUAL_FUNC_8:
+      if (record->tap.count > 0) {
+        if (record->event.pressed) {
+          register_code16(KC_RIGHT_SHIFT);
+        } else {
+          unregister_code16(KC_RIGHT_SHIFT);
+        }
+      } else {
+        if (record->event.pressed) {
+          register_code16(KC_RIGHT_SHIFT);
+        } else {
+          unregister_code16(KC_RIGHT_SHIFT);
         }  
       }  
       return false;
